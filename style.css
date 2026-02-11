@@ -1,0 +1,84 @@
+* { box-sizing: border-box; }
+
+body{
+  margin:0;
+  height:100vh;
+  background:linear-gradient(180deg,#ff9ec4,#ffcbe3);
+  font-family:Arial, Helvetica, sans-serif;
+  overflow:hidden;
+}
+
+.container{
+  text-align:center;
+  position:relative;
+  top:28%;
+}
+
+.title{
+  font-size:42px;
+  color:white;
+}
+
+.playArea{
+  margin:45px auto 0;
+  position:relative;
+  width:min(760px,92vw);
+  height:260px;
+}
+
+/* Startseite Buttons */
+#yesBtn,#noBtn{
+  padding:15px 30px;
+  font-size:22px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  position:absolute;
+  transition:0.25s ease;
+}
+
+#yesBtn{
+  left:35%;
+  top:90px;
+  background:#ff2e6a;
+  color:white;
+}
+
+#noBtn{
+  left:55%;
+  top:90px;
+  background:#ddd;
+}
+
+#warningText{
+  position:fixed;
+  top:60%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-size:28px;
+  color:white;
+  font-weight:bold;
+  opacity:0;              /* AM ANFANG UNSICHTBAR */
+  transition:0.25s;
+  pointer-events:none;
+}
+
+/* Herz */
+#heartContainer{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  display:none;
+}
+
+#bigHeart{
+  width:260px;
+  animation:growHeart 5s forwards;
+}
+
+@keyframes growHeart{
+  0%{transform:scale(0.3);opacity:0;}
+  20%{opacity:1;}
+  100%{transform:scale(22);opacity:0;}
+}
